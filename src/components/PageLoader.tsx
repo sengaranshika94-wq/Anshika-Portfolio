@@ -10,8 +10,9 @@ export function PageLoader() {
   useEffect(() => {
     if (phase !== "loading") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPhase("done");
-      return;
+      // CSS already hides the loader for reduced motion. Unmount it on the next frame.
+      const frame = window.requestAnimationFrame(() => setPhase("done"));
+      return () => window.cancelAnimationFrame(frame);
     }
 
     const room = document.querySelector<HTMLImageElement>("#desk img");

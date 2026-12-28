@@ -28,7 +28,7 @@ const portfolioDescription =
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://anshikasengar.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://anshikasenger.vercel.app"
   ),
   title: "Anshika Sengar",
   description: portfolioDescription,
