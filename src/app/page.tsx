@@ -172,7 +172,7 @@ export default function Home() {
           <h2 id="contact-heading" className="border-b border-black/[0.08] py-4 text-[18px] font-bold tracking-tight text-zinc-900 dark:border-white/[0.08] dark:text-zinc-100">
             Contact
           </h2>
-          <ContactForm />
+          <ContactForm canSend={Boolean(process.env.RESEND_API_KEY?.trim())} />
           <div aria-hidden="true" className="pointer-events-none absolute -inset-x-[100vw] bottom-0 h-px bg-[repeating-linear-gradient(90deg,currentColor_0_1px,transparent_1px_6px)] text-black/30 dark:text-white/15" />
         </section>
 

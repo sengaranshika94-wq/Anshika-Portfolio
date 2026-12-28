@@ -7,7 +7,12 @@ import { FlightButton } from "./FlightButton";
 
 const field = "mt-2 block w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-sm font-normal text-zinc-950 placeholder:text-zinc-500 focus:border-blue-500 focus:outline-2 focus:outline-blue-500/20 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:focus:border-blue-400";
 
-export function ContactForm() {
+function emailDraft(data: FormData) {
+  const body = `${data.get("message")}\n\n${data.get("name")} <${data.get("email")}>`;
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(contactSubject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function ContactForm({ canSend }: { canSend: boolean }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "unavailable" | "error">("idle");
   const [draft, setDraft] = useState("");
   const submissionId = useRef<string | null>(null);
@@ -19,6 +24,10 @@ export function ContactForm() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
+    if (!canSend) {
+      window.location.href = emailDraft(data);
+      return;
+    }
     setStatus("sending");
     let unavailable = false;
     try {
@@ -40,8 +49,7 @@ export function ContactForm() {
       setDraft("");
       setStatus("sent");
     } catch {
-      const body = `${data.get("message")}\n\n${data.get("name")} <${data.get("email")}>`;
-      setDraft(`mailto:${contactEmail}?subject=${encodeURIComponent(contactSubject)}&body=${encodeURIComponent(body)}`);
+      setDraft(emailDraft(data));
       setStatus(unavailable ? "unavailable" : "error");
     }
   }
@@ -52,8 +60,9 @@ export function ContactForm() {
         Hiring a remote intern or have a question about my work? I’d love to hear from you.
       </p>
       <form
-        action="/api/contact"
+        action={canSend ? "/api/contact" : `mailto:${contactEmail}`}
         method="post"
+        encType={canSend ? undefined : "text/plain"}
         onSubmit={submit}
         onInput={() => {
           if (pending) return;
@@ -88,8 +97,13 @@ export function ContactForm() {
             className={`${field} min-h-24 resize-y`}
           />
         </label>
+        {!canSend && (
+          <p className="text-zinc-600 dark:text-zinc-400">
+            Your draft will open in your email app. Review it there and press Send.
+          </p>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-1">
-          <FlightButton pending={pending} sent={status === "sent"} />
+          <FlightButton pending={pending} sent={status === "sent"} label={canSend ? "Send message" : "Open email draft"} />
           <a href={`mailto:${contactEmail}`} className="inline-flex items-center gap-2 py-2 text-zinc-600 hover:text-blue-700 dark:text-zinc-400 dark:hover:text-blue-300">
             <Mail aria-hidden="true" className="size-4" /> {contactEmail}
           </a>

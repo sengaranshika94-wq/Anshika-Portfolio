@@ -8,9 +8,10 @@ import styles from './flight-button.module.css';
 interface FlightButtonProps {
   pending: boolean;
   sent: boolean;
+  label: string;
 }
 
-export function FlightButton({ pending, sent }: FlightButtonProps) {
+export function FlightButton({ pending, sent, label }: FlightButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -112,10 +113,10 @@ export function FlightButton({ pending, sent }: FlightButtonProps) {
       disabled={pending || sent}
       aria-busy={pending}
       data-sent={sent}
-      aria-label={sent ? "Message sent" : pending ? "Sending message" : "Send message"}
+      aria-label={sent ? "Message sent" : pending ? "Sending message" : label}
     >
       <span className={styles.defaultText}>
-        {pending ? "Sending…" : "Send message"}
+        {pending ? "Sending…" : label}
         <Send aria-hidden="true" size={15} />
       </span>
       <span aria-hidden="true" className={styles.successText}>

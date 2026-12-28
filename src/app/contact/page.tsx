@@ -71,7 +71,7 @@ export default function ContactPage() {
 
       {/* Content Section */}
       <div className="ml-0 mr-0 md:ml-[30%] md:mr-[30%] pt-[calc(var(--room-height)+112px)] pb-0 px-8 md:px-4 flex flex-col z-10 relative">
-        <ContactForm />
+        <ContactForm canSend={Boolean(process.env.RESEND_API_KEY?.trim())} />
 
         {/* Separator */}
         <div className="relative mt-16 mb-0">
