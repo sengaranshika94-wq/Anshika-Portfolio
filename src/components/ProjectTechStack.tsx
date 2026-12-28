@@ -14,6 +14,10 @@ const accents: Record<TechKey, string> = {
   vite: "[--tech:#8247e5] dark:[--tech:#b591ff]",
   gemini: "[--tech:#4f67e1] dark:[--tech:#8baeff]",
   telegram: "[--tech:#0284c7] dark:[--tech:#40b8f6]",
+  groq: "[--tech:#c2410c] dark:[--tech:#fb923c]",
+  resend: "[--tech:#000] dark:[--tech:#fff]",
+  playwright: "[--tech:#238636] dark:[--tech:#65d97a]",
+  jwt: "[--tech:#be185d] dark:[--tech:#f472b6]",
 };
 
 export function ProjectTechStack({ tech, compact = false }: { tech: TechKey[]; compact?: boolean }) {

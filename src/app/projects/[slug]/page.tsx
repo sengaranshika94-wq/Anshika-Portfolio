@@ -7,8 +7,9 @@ import { projectsData } from "@/data/projectsData";
 import { ProjectTechStack } from "@/components/ProjectTechStack";
 import { ProjectBackLink } from "@/components/ProjectLinks";
 import { ProjectPreview } from "@/components/ProjectPreview";
+import { HuddleDemo } from "@/components/HuddleDemo";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 
 export async function generateStaticParams() {
@@ -24,6 +25,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project) {
     notFound();
   }
+
+  const { demo, highlight, introduction, sections, additionalTech = [] } = project.details;
 
   return (
     <div className="min-h-screen w-full bg-white dark:bg-black relative overflow-x-hidden transition-colors duration-300">
@@ -111,6 +114,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline">
             <ExternalLink className="size-4" /> Website
           </a>
+          {demo === "read-sync" ? (
+            <HuddleDemo />
+          ) : (
+            <a href={demo.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline" aria-label={demo.label}>
+              <demo.icon className="size-4" aria-hidden="true" /> Demo
+            </a>
+          )}
         </div>
         {/* Bottom Dashed Divider */}
         <div className="relative mb-6">
@@ -134,12 +144,26 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
 
         {/* Description */}
-        <p className="text-[14px] sm:text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-          {project.description}
-        </p>
-        <p className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-          {project.details}
-        </p>
+        <div className="text-[14px] sm:text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+          <p className="mb-3 flex items-center gap-2 text-[13px] font-semibold leading-5 text-amber-800 dark:text-amber-300">
+            <highlight.icon className="size-4 shrink-0" aria-hidden="true" />
+            <span className="text-balance">{highlight.text}</span>
+          </p>
+          <p>{introduction}</p>
+          {sections.map(({ heading, body, link }) => (
+            <section key={heading} className="mt-6">
+              <h2 className="mb-1.5 text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                {heading}
+              </h2>
+              <p>{body}</p>
+              {link && (
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-zinc-800 underline decoration-zinc-300 underline-offset-4 hover:decoration-current dark:text-zinc-100 dark:decoration-zinc-700">
+                  {link.label} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              )}
+            </section>
+          ))}
+        </div>
 
         {/* Dashed Divider before Stack */}
         <div className="relative mt-8 mb-6">
@@ -148,7 +172,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="absolute right-0 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] translate-x-1/2 translate-y-[-1px] pointer-events-none z-20" />
         </div>
 
-        <ProjectTechStack tech={project.tech} />
+        <ProjectTechStack tech={[...project.tech, ...additionalTech]} />
       </div>
     </div>
   );
