@@ -1,7 +1,5 @@
 .screen {
-  /* Wait for the bar to fill, but still open if the banner never loads. */
-  --open-at: clamp(920ms, var(--ready-at, 2200ms), 2200ms);
-  --duration: 700ms;
+  --duration: 1400ms;
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -9,7 +7,12 @@
   place-items: center;
   overflow: hidden;
   pointer-events: none;
-  animation: hide var(--duration) step-end var(--open-at) forwards;
+  /* Release the screen even if the page script fails to start. */
+  animation: hide 0s 8s forwards;
+}
+
+.screen[data-phase="opening"] {
+  animation: none;
 }
 
 .curtain {
@@ -20,7 +23,10 @@
   width: calc(50% + var(--bow) + 1px);
   background: var(--color-background);
   mask-image: radial-gradient(ellipse var(--bow) 60% at 100% 55%, transparent calc(100% - 1px), black 100%);
-  animation: drawAside var(--duration) cubic-bezier(.65, 0, .2, 1) var(--open-at) forwards;
+}
+
+.screen[data-phase="opening"] .curtain {
+  animation: drawAside var(--duration) cubic-bezier(.42, 0, .32, 1) 120ms both;
 }
 
 .curtain + .curtain {
@@ -43,14 +49,21 @@
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(90deg, transparent, currentColor 3vw, transparent 8vw);
-  animation: folds 240ms ease-out var(--open-at) both;
+  opacity: 0;
+}
+
+.screen[data-phase="opening"] .curtain::after {
+  animation: folds 450ms ease-out both;
 }
 
 .scene {
   width: min(252px, 72vw);
   position: relative;
   filter: drop-shadow(0 6px 12px #f18a301c);
-  animation: tuckAway 150ms ease-in var(--open-at) forwards;
+}
+
+.screen[data-phase="opening"] .scene {
+  animation: tuckAway 240ms ease-in forwards;
 }
 
 .tabby {
@@ -101,6 +114,7 @@
 }
 
 @keyframes drawAside {
+  from { transform: translateX(0); }
   to { transform: translateX(-100%); }
 }
 

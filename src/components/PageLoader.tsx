@@ -4,49 +4,52 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./page-loader.module.css";
 
 export function PageLoader() {
-  const screen = useRef<HTMLDivElement>(null);
-  const [dismissed, setDismissed] = useState(false);
+  const [phase, setPhase] = useState<"loading" | "opening" | "done">("loading");
+  const finished = useRef(0);
 
   useEffect(() => {
-    const element = screen.current;
-    if (!element || dismissed) return;
-
-    const dismiss = () => setDismissed(true);
-    const ready = () => {
-      // Resizing can load a different banner while the curtains are opening.
-      if (element.style.getPropertyValue("--ready-at")) return;
-      // A late banner should start the reveal now, without skipping part of it.
-      const elapsed = element.getAnimations()[0]?.currentTime ?? 0;
-      element.style.setProperty("--ready-at", `${elapsed}ms`);
-    };
-    const room = document.querySelector<HTMLImageElement>("#desk img");
-    if (!room || room.complete) ready();
-    else {
-      room.addEventListener("load", ready);
-      room.addEventListener("error", ready);
+    if (phase !== "loading") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPhase("done");
+      return;
     }
 
-    const events = ["pointerdown", "keydown", "wheel", "focusin", "pagehide"];
-    events.forEach(event => window.addEventListener(event, dismiss, { passive: true }));
-    // Also clean up when the CSS animation was skipped or finished before hydration.
-    const fallback = window.setTimeout(dismiss, 3200);
-    return () => {
-      window.clearTimeout(fallback);
-      events.forEach(event => window.removeEventListener(event, dismiss));
-      room?.removeEventListener("load", ready);
-      room?.removeEventListener("error", ready);
+    const room = document.querySelector<HTMLImageElement>("#desk img");
+    let bannerReady = !room || room.complete;
+    let barReady = false;
+    const open = () => setPhase("opening");
+    const onBanner = () => {
+      bannerReady = true;
+      if (barReady) open();
     };
-  }, [dismissed]);
+    const minimum = window.setTimeout(() => {
+      barReady = true;
+      if (bannerReady) open();
+    }, 920);
+    // A stalled image may delay the reveal but never shorten it.
+    const maximum = window.setTimeout(open, 2200);
+    room?.addEventListener("load", onBanner);
+    room?.addEventListener("error", onBanner);
+    return () => {
+      window.clearTimeout(minimum);
+      window.clearTimeout(maximum);
+      room?.removeEventListener("load", onBanner);
+      room?.removeEventListener("error", onBanner);
+    };
+  }, [phase]);
 
-  if (dismissed) return null;
+  if (phase === "done") return null;
 
   return (
     <div
-      ref={screen}
       aria-hidden="true"
       className={styles.screen}
+      data-phase={phase}
       onAnimationEnd={event => {
-        if (event.target === event.currentTarget) setDismissed(true);
+        // Ignore the cat, loading bar, and curtain folds.
+        if (event.nativeEvent.pseudoElement || event.target === event.currentTarget) return;
+        if (!(event.target instanceof HTMLElement) || !event.target.classList.contains(styles.curtain)) return;
+        if (++finished.current === 2) setPhase("done");
       }}
     >
       <div className={styles.curtain} />
