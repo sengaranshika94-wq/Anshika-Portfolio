@@ -1,0 +1,42 @@
+import type { NextConfig } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+const resumeFile = "Anshika Sengar Resume.pdf";
+
+const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_RESUME_FILE: existsSync(join(process.cwd(), "public", resumeFile)) ? resumeFile : "",
+  },
+  images: {
+    deviceSizes: [360, 414, 640, 768, 1024, 1280],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    minimumCacheTTL: 2678400,
+    qualities: [60, 70, 75, 90, 100],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "static.wixstatic.com",
+        port: "",
+        pathname: "/media/**",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "github.com",
+        port: "",
+        pathname: "/sengaranshika94-wq.png",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "unavatar.io",
+        port: "",
+        pathname: "/twitter/**",
+        search: "",
+      },
+    ],
+  },
+};
+
+export default nextConfig;
