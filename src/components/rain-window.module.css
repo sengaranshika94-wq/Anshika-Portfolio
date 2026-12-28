@@ -1,0 +1,116 @@
+.window {
+  --left: 50.4;
+  --top: 4;
+  --width: 35.7;
+  --height: 73.5;
+  container-type: inline-size;
+  position: absolute;
+  left: calc(var(--left) * 1%);
+  top: calc(var(--top) * 1%);
+  width: calc(var(--width) * 1%);
+  height: calc(var(--height) * 1%);
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 81%, 95% 81%, 95% 100%, 82% 100%, 77% 89%, 55% 89%, 48% 96%, 37% 96%, 37% 100%, 23% 100%, 23% 94%, 9% 94%, 9% 100%, 0 100%);
+}
+
+.opening {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Keep the skyline fixed in banner coordinates as the sash slides over it. */
+.view {
+  position: absolute;
+  width: calc(10000% / var(--width));
+  height: calc(10000% / var(--height));
+  left: calc(-100% * var(--left) / var(--width));
+  top: calc(-100% * var(--top) / var(--height));
+}
+
+.view img {
+  filter: saturate(0.75) contrast(0.88);
+}
+
+.rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: rgb(235 247 255 / 55%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rain path { animation: rainfall linear infinite; }
+}
+
+@keyframes rainfall {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -220; }
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, #b6dbff26 12%, #fff2 12% 16%, transparent 16% 19%, #fff1 19% 21%, transparent 21%), #4464aa14;
+  border-left: clamp(4px, 0.5vw, 9px) solid #24203b;
+  box-shadow: inset 2px 0 #837f98, -2px 0 #19152b, -4px 0 5px #0b10234d;
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 42%;
+  width: 5px;
+  height: 19%;
+  background: #e5c595;
+  border: 1px solid #493244;
+  border-radius: 2px;
+  box-shadow: inset 1px 0 #fff4d7, 1px 2px #16173180;
+}
+
+.control {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.control:active { cursor: grabbing; }
+.control:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+
+.hint {
+  position: absolute;
+  top: 9%;
+  left: 10%;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 1.3;
+  padding: 4px 7px;
+  color: white;
+  border-radius: 6px;
+  background: rgb(15 23 42 / 90%);
+}
+
+.dragHint {
+  display: none;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .control:hover:not(:active) .dragHint { display: block; }
+}
+
+@container (max-width: 144px) {
+  .hint {
+    top: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+}

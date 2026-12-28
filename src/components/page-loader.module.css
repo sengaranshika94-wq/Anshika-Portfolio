@@ -1,0 +1,118 @@
+.screen {
+  /* Wait for the bar to fill, but still open if the banner never loads. */
+  --open-at: clamp(920ms, var(--ready-at, 2200ms), 2200ms);
+  --duration: 700ms;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  animation: hide var(--duration) step-end var(--open-at) forwards;
+}
+
+.curtain {
+  --bow: min(7vw, 90px);
+  position: absolute;
+  inset: 0 auto 0 0;
+  /* Overlap the curved edges by a pixel so there's no seam while closed. */
+  width: calc(50% + var(--bow) + 1px);
+  background: var(--color-background);
+  mask-image: radial-gradient(ellipse var(--bow) 60% at 100% 55%, transparent calc(100% - 1px), black 100%);
+  animation: drawAside var(--duration) cubic-bezier(.65, 0, .2, 1) var(--open-at) forwards;
+}
+
+.curtain + .curtain {
+  left: auto;
+  right: 0;
+  scale: -1 1;
+}
+
+.curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  background: radial-gradient(currentColor 0.8px, transparent 1px) center / 16px 16px;
+  mask-image: radial-gradient(ellipse 300px 210px, #0004, transparent);
+}
+
+.curtain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent, currentColor 3vw, transparent 8vw);
+  animation: folds 240ms ease-out var(--open-at) both;
+}
+
+.scene {
+  width: min(252px, 72vw);
+  position: relative;
+  filter: drop-shadow(0 6px 12px #f18a301c);
+  animation: tuckAway 150ms ease-in var(--open-at) forwards;
+}
+
+.tabby {
+  animation: peek 370ms cubic-bezier(.2, .8, .4, 1.35) both;
+}
+
+.eyes, .star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.eyes { animation: blink 1.25s ease-in-out infinite; }
+.star { animation: twinkle 900ms ease-in-out infinite alternate; }
+.star + .star { animation-delay: -650ms; }
+.frame { fill: #382536; }
+.track { fill: #fff0d7; }
+:global(.dark) .frame { fill: #ffda9e; }
+:global(.dark) .track { fill: #392635; }
+
+.fill {
+  fill: #fc8c39;
+  transform-box: fill-box;
+  animation: fill 700ms steps(10, end) 90ms both;
+}
+
+@keyframes peek {
+  from { transform: translateY(9px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 38%, 49%, 100% { transform: scaleY(1); }
+  42%, 45% { transform: scaleY(.15); }
+}
+
+@keyframes twinkle {
+  from { opacity: .42; transform: scale(.72); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes fill {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes tuckAway {
+  to { opacity: 0; transform: translateY(8px) scale(.88); }
+}
+
+@keyframes drawAside {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes folds {
+  from { opacity: 0; }
+  to { opacity: .055; }
+}
+
+@keyframes hide {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none), print {
+  .screen { display: none; }
+}

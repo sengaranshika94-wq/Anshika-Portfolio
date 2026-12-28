@@ -1,0 +1,212 @@
+.sections {
+  container-type: inline-size;
+  position: relative;
+  --rule: rgb(0 0 0 / 0.3);
+  --surface: #f4f4f5;
+}
+
+:global(.dark) .sections {
+  --rule: rgb(255 255 255 / 0.15);
+  --surface: #252525;
+}
+
+.sections section {
+  position: relative;
+  scroll-margin-top: 3rem;
+}
+
+/* Continue the dotted guides across the full page. */
+.sections section::before,
+.sections::after {
+  content: "";
+  position: absolute;
+  inset-inline: -100vw;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 6px);
+  pointer-events: none;
+}
+
+.sections section::before {
+  top: 0;
+}
+
+.sections::after {
+  bottom: 0;
+}
+
+.sections h2 {
+  padding: 16px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.timeline {
+  --gutter: clamp(16px, 4cqw, 24px);
+  --padding: clamp(10px, 3cqw, 16px);
+  margin: 20px 0 0 clamp(5px, 2cqw, 16px);
+  padding: 0 0 20px var(--gutter);
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 20px 0;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.12;
+}
+
+.entry {
+  position: relative;
+  border-radius: 14px;
+  transition: background-color 180ms ease;
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: calc(-1 * var(--gutter) - 4px);
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  opacity: 0.28;
+  border-radius: 50%;
+  transition: opacity 180ms ease;
+}
+
+.entry:is([open], :hover, :has(:focus-visible)) {
+  background: var(--surface);
+}
+
+.entry:is([open], :hover, :has(:focus-visible))::before {
+  opacity: 1;
+}
+
+.entry summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding: 12px calc(var(--padding) + 20px) 12px var(--padding);
+  border-radius: inherit;
+}
+
+.entry summary::-webkit-details-marker {
+  display: none;
+}
+
+.entry p {
+  padding: 0 var(--padding) 16px;
+}
+
+.chevron {
+  position: absolute;
+  top: calc(50% - 8px);
+  right: var(--padding);
+  opacity: 0.65;
+  transition: transform 180ms ease;
+}
+
+.entry[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.tools {
+  display: grid;
+  gap: 28px;
+  padding: 24px 0 32px;
+}
+
+.row {
+  min-width: 0;
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, black 8% 92%, transparent);
+}
+
+.track {
+  width: max-content;
+  display: flex;
+  animation: scrollTools 36s linear infinite;
+}
+
+.row:nth-child(2) .track {
+  animation-direction: reverse;
+  animation-delay: -4s;
+}
+
+.track ul {
+  display: flex;
+}
+
+.track a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: clamp(82px, 18cqw, 94px);
+  padding-block: 6px;
+  border-radius: 8px;
+  outline-offset: -2px;
+}
+
+.track svg {
+  transition: transform 180ms ease;
+}
+
+.row:hover .track {
+  animation-play-state: paused;
+}
+
+.track a:hover svg {
+  transform: translateY(-3px);
+}
+
+@keyframes scrollTools {
+  to { transform: translateX(-50%); }
+}
+
+/* Keep every keyboard target visible, including links outside the moving strip. */
+.row:has(:focus-visible) {
+  overflow-x: auto;
+  mask-image: none;
+}
+
+.row:has(:focus-visible) .track {
+  animation: none;
+}
+
+.row:has(:focus-visible) ul[aria-hidden="true"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    mask-image: none;
+  }
+
+  .track {
+    animation: none;
+    width: 100%;
+  }
+
+  .track ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    width: 100%;
+    row-gap: 18px;
+  }
+
+  .track a {
+    width: 100%;
+  }
+
+  .track ul[aria-hidden="true"] {
+    display: none;
+  }
+
+  .track svg, .chevron {
+    transition: none;
+  }
+}

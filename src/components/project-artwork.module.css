@@ -1,0 +1,26 @@
+.artwork img {
+  filter: saturate(1.8) contrast(1.08) brightness(1.04);
+}
+
+.artwork[data-project="huddle"] img {
+  filter: saturate(1.5) contrast(1.05) brightness(1.03);
+}
+
+/* Color only the background, retaining the original waves, rays and paper grain. */
+.artwork[data-project="pramaan"]::after,
+.artwork[data-project="designlens"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: color;
+}
+
+.artwork[data-project="pramaan"]::after {
+  background: linear-gradient(120deg, #ff1088, #ff3161 20%, #ff9f08 60%, #ff0073 85%, #ae13ff);
+  opacity: 0.65;
+}
+
+.artwork[data-project="designlens"]::after {
+  background: conic-gradient(from -55deg, #5447ff, #ff39d5, #ff7c2b, #ffd11a, #29d8cc, #217aff, #9e3dff, #ff2c88, #ff7d23, #5447ff);
+  opacity: 0.9;
+}
