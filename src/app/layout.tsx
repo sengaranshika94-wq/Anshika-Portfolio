@@ -23,13 +23,15 @@ const doto = Doto({
   display: "swap",
 });
 
+const portfolioDescription =
+  "Full-stack developer building web apps with React, Next.js and Node.js. BCA Class of 2027. Open to remote internships.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://anshikasengar.vercel.app"
   ),
   title: "Anshika Sengar",
-  description:
-    "Full stack developer building clean, modern websites and apps with a focus on design, functionality, and attention to detail.",
+  description: portfolioDescription,
   icons: {
     icon: [
       { url: "/icon.png?v=tabby", type: "image/png", sizes: "512x512" },
@@ -41,16 +43,14 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest?v=tabby",
   openGraph: {
     title: "Anshika Sengar",
-    description:
-      "Full stack developer building clean, modern websites and apps.",
+    description: portfolioDescription,
     siteName: "Anshika Sengar",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Anshika Sengar",
-    description:
-      "Full stack developer building clean, modern websites and apps.",
+    description: portfolioDescription,
     images: ["/opengraph-image"],
   },
 };

@@ -21,7 +21,7 @@ export const techNames: Record<TechKey, string> = {
 };
 
 interface CaseStudy {
-  highlight: { icon: LucideIcon; text: string };
+  highlight: { icon: LucideIcon; text: string; showOnCard?: boolean };
   demo: { icon: LucideIcon; label: string; href: string } | "read-sync";
   additionalTech?: TechKey[];
   introduction: string;
@@ -52,9 +52,9 @@ export const projectsData: Project[] = [
     src: "/project-image/pramaan.png",
     scrollbarWidth: 15,
     backgroundImage: "/project-hover-scribble3d.webp",
-    description: "I co-built Pramaan, a civic helpline prototype, for the InMobi AI Kaushal Hackathon. Kanpur Nagar residents can report issues by phone, web or Telegram, track repairs and confirm whether the problem is fixed.",
+    description: "I co-built a civic helpline prototype for Kanpur Nagar. Residents can report issues by phone, web or Telegram, track repairs and confirm that the problem is fixed.",
     details: {
-      highlight: { icon: Award, text: "Finalists · InMobi AI Kaushal Hackathon 2026" },
+      highlight: { icon: Award, text: "Finalists · InMobi AI Kaushal Hackathon 2026", showOnCard: true },
       demo: { icon: Film, label: "Watch the Pramaan demo", href: "https://pramaan-helpline.vercel.app/demo/pramaan-demo.mp4" },
       introduction: "Shivam Singh Mer and I built Pramaan together as BRX Devs, a two-person team. Our civic helpline prototype helps Kanpur Nagar residents report problems and track repairs.",
       sections: [

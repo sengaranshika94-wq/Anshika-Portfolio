@@ -65,21 +65,21 @@ export default function Home() {
             <h1 className="text-[clamp(17px,5.6cqw,28px)] font-semibold tracking-[-0.045em] leading-tight text-zinc-950 dark:text-zinc-50">
               Anshika Sengar
             </h1>
-            <div className="mt-1 flex flex-col items-start gap-0.5 @min-[490px]:flex-row @min-[490px]:items-center @min-[490px]:gap-4">
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
               <p className="text-[clamp(12px,3cqw,14px)] font-medium leading-5 text-black dark:text-white">
                 Full-stack developer
               </p>
               <SectionLink
                 section="contact"
-                className="inline-flex items-center gap-2 rounded-sm text-xs font-medium leading-5 text-emerald-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-emerald-400"
+                className="inline-flex items-center gap-1.5 rounded-sm text-[11px] @min-[300px]:text-xs font-medium leading-5 tracking-[-0.01em] text-emerald-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-emerald-400"
               >
-                <span aria-hidden="true" className="ml-0.5 size-1.5 rounded-full bg-emerald-500 ring-[3px] ring-emerald-500/15" />
-                Open to internships
+                <span aria-hidden="true" className="ml-0.5 size-1.5 shrink-0 rounded-full bg-emerald-500 ring-[3px] ring-emerald-500/15" />
+                Open to remote internships
               </SectionLink>
             </div>
           </div>
         </div>
-        <div className="flex shrink-0 flex-col-reverse items-center gap-3 @min-[340px]:flex-row @min-[340px]:gap-4">
+        <div className="flex shrink-0 flex-col-reverse items-center gap-3 @min-[352px]:flex-row @min-[352px]:gap-4">
           <CommandMenu />
           <ThemeToggle className="dark:text-zinc-300 hover:dark:text-white" />
         </div>
@@ -93,7 +93,7 @@ export default function Home() {
           <p className="mt-3">
             That’s the kind of question I love. I want the button to feel instant and the server to know you only meant to send one message.
           </p>
-          <p className="mt-3">I’m a BCA student building web apps with React and Node.js. Lately, I’ve been exploring how AI can make them easier to use.</p>
+          <p className="mt-3">I’m a BCA student (Class of 2027) building web apps with React and Node.js. Lately, I’ve been exploring how AI can make them easier to use.</p>
 
           <div className="mt-5 flex flex-wrap gap-2 text-[13px] font-medium @min-[450px]:gap-3 @min-[450px]:text-sm">
             <SectionLink section="projects" className="group inline-flex min-h-10 items-center gap-2 rounded-lg bg-zinc-950 px-2.5 py-2 text-white hover:bg-zinc-800 @min-[450px]:px-4 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-blue-100">
@@ -160,7 +160,7 @@ export default function Home() {
           {/* Grid Container */}
           <div className="relative px-4 pt-6">
             {/* Center Vertical Line */}
-            <div className="absolute top-0 bottom-6 left-1/2 w-0 border-r border-black/30 dark:border-white/[0.15] pointer-events-none -translate-x-1/2 hidden md:block" style={{ maskImage: 'repeating-linear-gradient(to bottom, black 0, black 1px, transparent 1px, transparent 6px)', WebkitMaskImage: 'repeating-linear-gradient(to bottom, black 0, black 1px, transparent 1px, transparent 6px)' }} />
+            <div className="absolute top-0 bottom-6 left-1/2 w-0 border-r border-black/30 dark:border-white/[0.15] pointer-events-none -translate-x-1/2 hidden min-[72rem]:block" style={{ maskImage: 'repeating-linear-gradient(to bottom, black 0, black 1px, transparent 1px, transparent 6px)', WebkitMaskImage: 'repeating-linear-gradient(to bottom, black 0, black 1px, transparent 1px, transparent 6px)' }} />
 
             <ProjectsGrid />
           </div>

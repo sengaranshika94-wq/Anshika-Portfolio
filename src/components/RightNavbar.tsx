@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 const links = [
   { name: "Projects", id: "projects" },
   { name: "Education", id: "education" },
+  { name: "Achievements", id: "achievements" },
   { name: "Skills", id: "skills" },
   { name: "Contact", id: "contact" },
 ];
@@ -89,7 +90,7 @@ export function RightNavbar() {
       className="fixed inset-0 z-50 pointer-events-none hidden lg:block"
       style={{ width: 'calc(100vw - var(--removed-body-scroll-bar-size, 0px))' }}
     >
-      <nav aria-label="Index" className="absolute top-[clamp(1rem,var(--room-height),calc(100dvh-12rem))] left-[calc(70%+1rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto pointer-events-auto flex flex-col gap-1 p-1">
+      <nav aria-label="Index" className="absolute top-[clamp(1rem,var(--room-height),calc(100dvh-15rem))] left-[calc(70%+1rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto pointer-events-auto flex flex-col gap-1 p-1">
         <h3 className="text-[10px] font-bold tracking-[0.2em] text-zinc-500 dark:text-zinc-400 uppercase mb-2">Index</h3>
         {links.map(({ id, name }) => {
           const isActive = activeSection === id;

@@ -49,7 +49,7 @@ export function ContactForm() {
   return (
     <div className="@container pt-5">
       <p className="text-pretty text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-        Have a project in mind or a question about my work? I’d love to hear from you.
+        Hiring a remote intern or have a question about my work? I’d love to hear from you.
       </p>
       <form
         action="/api/contact"

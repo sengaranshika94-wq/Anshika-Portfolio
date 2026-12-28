@@ -12,6 +12,7 @@ import {
     Laptop,
     Code,
     GraduationCap,
+    Award,
     Mail,
     ArrowUp,
     ArrowDown,
@@ -54,7 +55,7 @@ export function CommandMenu() {
         command()
     }, [])
 
-    const goToSection = React.useCallback((section: "education" | "projects" | "skills" | "contact") => {
+    const goToSection = React.useCallback((section: "education" | "achievements" | "projects" | "skills" | "contact") => {
         runCommand(() => {
             const target = document.getElementById(section)
             if (target) scrollToSection(target)
@@ -84,6 +85,9 @@ export function CommandMenu() {
                 if (key === 'e') {
                     e.preventDefault()
                     goToSection("education")
+                } else if (key === 'a') {
+                    e.preventDefault()
+                    goToSection("achievements")
                 } else if (key === 'p') {
                     e.preventDefault()
                     goToSection("projects")
@@ -158,6 +162,11 @@ export function CommandMenu() {
                             <GraduationCap className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Education</span>
                             <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + E</CommandShortcut>
+                        </CommandItem>
+                        <CommandItem keywords={["certifications", "certificates", "awards", "hackathons", "training"]} onSelect={() => goToSection("achievements")} className="rounded-lg py-3 cursor-pointer">
+                            <Award className="mr-2 h-4 w-4 text-zinc-500" />
+                            <span>Achievements</span>
+                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + A</CommandShortcut>
                         </CommandItem>
                         <CommandItem onSelect={() => goToSection("projects")} className="rounded-lg py-3 cursor-pointer">
                             <Code className="mr-2 h-4 w-4 text-zinc-500" />
